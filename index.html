@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neon Quiz Arena — Three-Question Quiz</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="arena-bg" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-orb bg-orb-blue"></div>
+    <div class="bg-orb bg-orb-pink"></div>
+  </div>
+
+  <div id="perfect-overlay" class="perfect-overlay" aria-hidden="true">
+    <div class="perfect-aura"></div>
+    <div class="perfect-rays"></div>
+  </div>
+
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <main class="arena-shell">
+    <header class="arena-header">
+      <div class="brand-group">
+        <span class="brand-pill">MILESTONE 4</span>
+        <h1 class="arena-title">NEON QUIZ ARENA</h1>
+        <p class="arena-subtitle">Three-Question Quiz</p>
+      </div>
+      <button
+        id="sound-toggle"
+        class="sound-toggle"
+        type="button"
+        aria-pressed="false"
+        aria-label="Toggle sound effects"
+      >
+        <svg class="sound-icon sound-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg class="sound-icon sound-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+        <span class="sound-label">Sound On</span>
+      </button>
+    </header>
+
+    <section id="quiz-card" class="quiz-card" aria-label="Quiz Arena">
+      <div class="progress-section">
+        <div class="progress-meta">
+          <span id="progress-label" class="progress-label">Question 1 of 3</span>
+          <span id="progress-percent" class="progress-percent">0%</span>
+        </div>
+        <div
+          class="progress-track"
+          role="progressbar"
+          aria-label="Quiz progress"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <div id="progress-bar" class="progress-fill"></div>
+        </div>
+        <div id="step-dots" class="step-dots" aria-hidden="true">
+          <span class="step-dot active"></span>
+          <span class="step-dot"></span>
+          <span class="step-dot"></span>
+        </div>
+      </div>
+
+      <div id="quiz-stage" class="quiz-stage">
+        <h2 id="question" class="question-title"></h2>
+        <div id="answers" class="answers-grid" role="group" aria-labelledby="question"></div>
+        <p id="feedback" class="feedback-banner" role="status" aria-live="polite"></p>
+        <div class="card-actions">
+          <button id="next" class="btn-neon-primary" type="button" disabled>Next</button>
+        </div>
+      </div>
+
+      <div id="result-stage" class="result-stage" hidden>
+        <div id="perfect-badge" class="perfect-badge" hidden>PERFECT SCORE!</div>
+
+        <div id="trophy-wrap" class="trophy-wrap" aria-hidden="true">
+          <div class="trophy-glow"></div>
+          <svg class="trophy-svg" viewBox="0 0 120 120" fill="none">
+            <defs>
+              <linearGradient id="trophyGrad" x1="20" y1="16" x2="100" y2="104" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00f0ff"></stop>
+                <stop offset="50%" stop-color="#ffe66d"></stop>
+                <stop offset="100%" stop-color="#ff2a85"></stop>
+              </linearGradient>
+            </defs>
+            <path d="M36 22H84V48C84 62.359 73.255 74 60 74C46.745 74 36 62.359 36 48V22Z" stroke="url(#trophyGrad)" stroke-width="5" fill="rgba(0, 240, 255, 0.12)"></path>
+            <path d="M36 30H22C22 46 28 54 37 55" stroke="#00f0ff" stroke-width="4.5" stroke-linecap="round"></path>
+            <path d="M84 30H98C98 46 92 54 83 55" stroke="#ff2a85" stroke-width="4.5" stroke-linecap="round"></path>
+            <path d="M60 74V92" stroke="url(#trophyGrad)" stroke-width="5" stroke-linecap="round"></path>
+            <path d="M42 94H78L82 104H38L42 94Z" stroke="url(#trophyGrad)" stroke-width="4.5" stroke-linejoin="round" fill="rgba(255, 42, 133, 0.16)"></path>
+            <polygon class="trophy-star" points="60,33 63.5,41 72,41.8 65.5,47.5 67.5,56 60,51.4 52.5,56 54.5,47.5 48,41.8 56.5,41" fill="#ffe66d"></polygon>
+          </svg>
+          <span class="sparkle sparkle-1"></span>
+          <span class="sparkle sparkle-2"></span>
+          <span class="sparkle sparkle-3"></span>
+          <span class="sparkle sparkle-4"></span>
+        </div>
+
+        <h2 id="result-title" class="result-title">Quiz Complete!</h2>
+
+        <div class="score-counter-wrap" aria-hidden="true">
+          <span id="score-counter" class="score-counter">0</span>
+          <span class="score-slash">/</span>
+          <span id="score-total" class="score-total">3</span>
+        </div>
+
+        <p id="score" class="score-summary" role="status" aria-live="polite"></p>
+        <div id="result-breakdown" class="result-breakdown" aria-label="Question breakdown"></div>
+
+        <div class="card-actions result-actions">
+          <button id="restart" class="btn-neon-secondary" type="button">
+            <svg class="restart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+            <span>Restart Quiz</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
